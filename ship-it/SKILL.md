@@ -58,7 +58,25 @@ Before staging, scan for anything that must **not** be committed:
 
 If you spot a secret, **stop and tell the user** — do not commit it.
 
-## Step 3: Stage & commit
+## Step 3: React/Next.js best-practices pass (optional)
+
+Run this **only if** the repo is React or Next.js (`react` or `next` in
+`package.json` dependencies) **and** the diff touches component/page files
+(`.jsx` / `.tsx` / `.js` / `.ts`). Otherwise skip this step entirely.
+
+If the **`vercel-react-best-practices`** skill is installed, apply it to the changed
+React/Next.js files from Step 2 — prioritise the high-impact rules (data-fetching
+waterfalls, bundle size, server-side performance, needless re-renders). This pass is
+**advisory, not a gate**:
+
+- Surface any clear violation with the specific rule name and a one-line fix.
+- Apply obvious, low-risk fixes — then re-run the relevant Step 1 check on them.
+- For judgement calls, list them for the user; do **not** block the commit.
+
+If that skill is **not installed**, say so in one line and continue. Never fail the
+ship because of this pass.
+
+## Step 4: Stage & commit
 
 1. Stage only the files you reviewed in Step 2, **by name** — never `git add -A`
    or `git add .` (avoids sweeping in stray or generated files).
@@ -74,7 +92,7 @@ EOF
 )"
 ```
 
-## Step 4: Push
+## Step 5: Push
 
 1. `git status -sb` — does the current branch track a remote?
 2. No upstream → `git push -u origin <branch>`. Upstream exists → `git push`.
@@ -83,11 +101,12 @@ EOF
 4. If you're on the default branch (`main`/`master`) and the change is risky or
    outward-facing, confirm with the user before pushing.
 
-## Step 5: Confirm
+## Step 6: Confirm
 
 Report back:
 
 - Which checks ran and passed (or that the repo had none)
+- Any React/Next.js best-practices findings from Step 3 (or that it was skipped)
 - What was committed (files + a one-line summary)
 - The branch and remote it was pushed to
 - The commit hash

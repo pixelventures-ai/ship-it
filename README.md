@@ -50,8 +50,27 @@ later updates the installed skill automatically. It's idempotent — safe to re-
 /ship-it Fix the off-by-one in the pagination helper
 ```
 
-It runs the [five steps](ship-it/SKILL.md): auto-detected checks → review →
-stage by name → commit → push → confirm.
+It runs the [six steps](ship-it/SKILL.md): auto-detected checks → review →
+React/Next.js best-practices pass (optional) → stage by name → commit → push →
+confirm.
+
+## React/Next.js best-practices pass
+
+On React or Next.js repos, `ship-it` adds one extra step before committing: if the
+[**`vercel-react-best-practices`**](https://github.com/BespokeWoodcraftStudio/vercel-react-best-practices)
+skill is installed, it reviews the **changed** component/page files against Vercel's
+performance rules (data-fetching waterfalls, bundle size, server-side performance,
+needless re-renders), applies obvious low-risk fixes, and flags judgement calls.
+
+It's deliberately **advisory** — it surfaces findings but never blocks the commit —
+and it's **scoped to the diff**, not the whole repo. If that skill isn't installed,
+or the repo isn't React/Next.js, the step is silently skipped. Install the companion
+skill to enable it:
+
+```bash
+git clone https://github.com/BespokeWoodcraftStudio/vercel-react-best-practices.git
+cd vercel-react-best-practices && ./install.sh
+```
 
 ## Optional `push-commit` alias
 
