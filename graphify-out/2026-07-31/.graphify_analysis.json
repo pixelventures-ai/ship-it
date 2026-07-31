@@ -1,0 +1,208 @@
+{
+  "communities": {
+    "0": [
+      "ai_ops_dashboard_repo",
+      "beeco_repo",
+      "cabinet_designer_repo",
+      "claude_chat_repo",
+      "claude_graphify_hub",
+      "claude_graphify_query",
+      "claude_os_repo",
+      "claude_refresh_hub_sh",
+      "claude_seo_repo",
+      "claude_token_savings_dashboard_repo",
+      "claude_worklog_skill_repo",
+      "project_ops_plan_repo",
+      "ship_it_repo",
+      "vercel_react_best_practices_repo",
+      "woodwiki_repo"
+    ],
+    "1": [
+      "readme",
+      "readme_install",
+      "readme_license",
+      "readme_optional_push_commit_alias",
+      "readme_react_next_js_best_practices_pass",
+      "readme_ship_it",
+      "readme_usage",
+      "readme_why_the_name_is_ship_it_and_not_ship"
+    ],
+    "2": [
+      "ship_it_skill",
+      "ship_it_skill_ship_it_check_commit_push_any_project",
+      "ship_it_skill_step_1_pre_flight_checks_auto_detected",
+      "ship_it_skill_step_2_review_changes",
+      "ship_it_skill_step_3_react_next_js_best_practices_pass_optional",
+      "ship_it_skill_step_4_stage_commit",
+      "ship_it_skill_step_5_push",
+      "ship_it_skill_step_6_confirm"
+    ],
+    "3": [
+      "install",
+      "install_guard_dest",
+      "install_install_one",
+      "install_print_help",
+      "install_uninstall_one",
+      "users_ahamade_documents_github_ship_it_install_sh__entry"
+    ],
+    "4": [
+      "aliases_push_commit_skill_push_commit",
+      "readme_install_sh",
+      "readme_push_commit_alias",
+      "readme_skill_shadowing",
+      "ship_it_skill_project_local_ship"
+    ],
+    "5": [
+      "ship_it_skill_coauthor_trailer",
+      "ship_it_skill_no_force_push",
+      "ship_it_skill_secret_scan",
+      "ship_it_skill_ship_it",
+      "ship_it_skill_stage_by_name"
+    ],
+    "6": [
+      "readme_ship_it_overview",
+      "readme_vercel_react_best_practices",
+      "ship_it_skill_react_best_practices_pass",
+      "ship_it_skill_toolchain_detection"
+    ],
+    "7": [
+      "push_commit_skill"
+    ]
+  },
+  "cohesion": {
+    "0": 0.13333333333333333,
+    "1": 0.25,
+    "2": 0.25,
+    "3": 0.6,
+    "4": 0.4,
+    "5": 0.5,
+    "6": 0.5,
+    "7": 1.0
+  },
+  "gods": [
+    {
+      "id": "claude_graphify_hub",
+      "label": "Graphify Hub",
+      "degree": 14
+    },
+    {
+      "id": "ship_it_skill_ship_it",
+      "label": "ship-it Skill (check, commit & push workflow)",
+      "degree": 11
+    },
+    {
+      "id": "readme_ship_it",
+      "label": "ship-it",
+      "degree": 7
+    },
+    {
+      "id": "ship_it_skill_ship_it_check_commit_push_any_project",
+      "label": "Ship It — Check, Commit & Push (any project)",
+      "degree": 7
+    },
+    {
+      "id": "users_ahamade_documents_github_ship_it_install_sh__entry",
+      "label": "install.sh script",
+      "degree": 4
+    },
+    {
+      "id": "install_install_one",
+      "label": "install_one()",
+      "degree": 3
+    },
+    {
+      "id": "readme_skill_shadowing",
+      "label": "Skill Shadowing Principle (global overrides project)",
+      "degree": 3
+    },
+    {
+      "id": "readme_push_commit_alias",
+      "label": "Optional push-commit Alias (opt-in)",
+      "degree": 3
+    },
+    {
+      "id": "ship_it_skill_react_best_practices_pass",
+      "label": "React/Next.js Best-Practices Pass (Step 3, advisory)",
+      "degree": 3
+    },
+    {
+      "id": "install_print_help",
+      "label": "print_help()",
+      "degree": 2
+    }
+  ],
+  "surprises": [
+    {
+      "source": "ship-it README (project overview)",
+      "target": "ship-it Skill (check, commit & push workflow)",
+      "source_files": [
+        "README.md",
+        "ship-it/SKILL.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories; bridges separate communities; peripheral node `ship-it README (project overview)` unexpectedly reaches hub `ship-it Skill (check, commit & push workflow)`"
+    },
+    {
+      "source": "install.sh Installer",
+      "target": "ship-it Skill (check, commit & push workflow)",
+      "source_files": [
+        "README.md",
+        "ship-it/SKILL.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories; bridges separate communities; peripheral node `install.sh Installer` unexpectedly reaches hub `ship-it Skill (check, commit & push workflow)`"
+    },
+    {
+      "source": "push-commit Alias Skill",
+      "target": "ship-it Skill (check, commit & push workflow)",
+      "source_files": [
+        "aliases/push-commit/SKILL.md",
+        "ship-it/SKILL.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories; bridges separate communities; peripheral node `push-commit Alias Skill` unexpectedly reaches hub `ship-it Skill (check, commit & push workflow)`"
+    },
+    {
+      "source": "Skill Shadowing Principle (global overrides project)",
+      "target": "Project-Local /ship Skills (coexistence)",
+      "source_files": [
+        "README.md",
+        "ship-it/SKILL.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "Skill Shadowing Principle (global overrides project)",
+      "target": "ship-it Skill (check, commit & push workflow)",
+      "source_files": [
+        "README.md",
+        "ship-it/SKILL.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "why": "connects across different repos/directories; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `ship-it Skill (check, commit & push workflow)` connect `ship-it Skill (check, commit & push workflow)` to `Optional push-commit Alias (opt-in)`, `React/Next.js Best-Practices Pass (Step 3, advisory)`?",
+      "why": "High betweenness centrality (0.052) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Why the name is `ship-it` and not `ship``, `Install`, `Usage` to the rest of the system?",
+      "why": "28 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `AI Tools and Dashboards` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected."
+    }
+  ]
+}
