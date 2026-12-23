@@ -1,2 +1,6 @@
 .DS_Store
 *.log
+
+# Personal notes and generated graphs stay on the machine that made them
+/CLAUDE.md
+graphify-out/
